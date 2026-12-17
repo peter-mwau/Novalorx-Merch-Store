@@ -6,6 +6,7 @@ import publicProductRoutes from './routes/publicProductRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import { uploadDirectory } from './middlewares/uploadMiddleware.js';
 import mailRoutes from './routes/mailRoutes.js';
+import { mpesaRoutes } from './routes/mpesaRoutes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/products', publicProductRoutes);
 app.use('/api/mail', mailRoutes);
+app.use('/api/mpesa', mpesaRoutes);
 
 const PORT = process.env.PORT || 3000;
 

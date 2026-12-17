@@ -42,7 +42,7 @@ const sendEmail = async (req, res) => {
             from: process.env.SMTP_USER,
             to: process.env.CONTACT_EMAIL || process.env.SMTP_USER,
             replyTo: email,
-            ...(cc?.trim() ? { cc: cc.trim() } : {}),
+            ...(cc?.trim() ? { cc: cc?.trim() } : {}),
             subject: typeof subject === "string" && subject.trim()
                 ? subject.trim()
                 : `Contact form message from ${name.trim()}`,
